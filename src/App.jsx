@@ -34,9 +34,12 @@ export default function App(){
   {page==='خانه'||page==='فروشگاه'?<>
    <section className="hero"><div><small>COLLECTION / 2026</small><h1>سادگی، <em>زیبایی</em> و انتخابی ماندگار</h1><p>مجموعه‌ای از پوشاک منتخب برای استایلی متفاوت؛ کیفیتی که در جزئیات دیده می‌شود.</p><button className="dark" onClick={()=>go('فروشگاه')}>مشاهده محصولات ←</button></div><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85" alt="مجموعه پوشاک"/></section>
    <section className="trust"><span>✦ کیفیت منتخب</span><span>◷ ارسال سریع</span><span>◇ پرداخت امن</span><span>↺ ضمانت بازگشت</span></section>
+   <AdSlot campaign={adSlots.homeAfterHero}/>
    <section className="products"><div className="heading"><div><small>THE EDIT</small><h2>محصولات منتخب</h2></div><span>تازه‌ترین انتخاب‌ها برای شما</span></div><div className="grid">{items.map((p,i)=><article key={i}><img src={p[2]} alt={p[0]}/><small>{p[3]}</small><h3>{p[0]}</h3><b>{p[1]} تومان</b><button onClick={()=>setCart([...cart,p])}>افزودن به سبد خرید +</button></article>)}</div></section>
+   <AdSlot campaign={adSlots.homeBeforeFooter}/>
   </>:<section className="products"><h2>{page}</h2>{page==='سبد خرید'?<>{cart.length?cart.map((p,i)=><p key={i}>{p[0]} — {p[1]} تومان</p>):<p>سبد خرید شما خالی است.</p>}<button className="dark" onClick={()=>alert('ثبت سفارش و پرداخت پس از راه‌اندازی بک‌اند و اتصال درگاه فعال می‌شود.')}>ادامه ثبت سفارش</button></>:<p>این بخش در نسخه تکمیلی از پنل مدیریت فروشگاه قابل تنظیم خواهد بود.</p>}</section>}
-  <AdSlot campaign={adSlots.footer}/>\n  <footer className="site-footer">
+  <AdSlot campaign={adSlots.footer}/>
+  <footer className="site-footer">
    <div className="footer-main">
     <section className="footer-about"><b className="footer-logo">◈ نِمارا</b><p>فروشگاهی برای انتخابی ساده، مطمئن و خوش‌سلیقه. اطلاعات و هویت این بخش برای هر فروشگاه از پنل مدیریت قابل شخصی‌سازی خواهد بود.</p><div className="footer-social"><span>شبکه‌های اجتماعی:</span><span>لینک‌ها پس از تنظیم مدیر نمایش داده می‌شوند.</span></div></section>
     {footerGroups.map(group=><section className="footer-links" key={group.title}><h3>{group.title}</h3>{group.links.map(link=><button key={link} onClick={()=>go(link)}>{link}</button>)}</section>)}
