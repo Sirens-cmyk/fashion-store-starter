@@ -4,6 +4,22 @@ const items=[
  ['پیراهن مینیمال','۹۸۰٬۰۰۰','https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=85','پیراهن'],
  ['ست روزمره','۱٬۱۵۰٬۰۰۰','https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=900&q=85','ست']
 ];
+// Advertising slots are optional and remain hidden until a store admin configures an approved campaign.
+const adSlots={
+ homeAfterHero:null,
+ homeBeforeFooter:null,
+ footer:null
+};
+function AdSlot({campaign}) {
+ if(!campaign?.enabled || !campaign?.image || !campaign?.href) return null;
+ return <aside className="ad-slot" aria-label="تبلیغات">
+  <small>تبلیغات</small>
+  <a href={campaign.href} target="_blank" rel="noopener noreferrer">
+   <img src={campaign.image} alt={campaign.alt||campaign.title||'محتوای تبلیغاتی'}/>
+   <span><b>{campaign.title}</b>{campaign.description&&<em>{campaign.description}</em>}</span>
+  </a>
+ </aside>;
+}
 const footerGroups=[
  {title:'دسترسی سریع',links:['صفحه اصلی','فروشگاه','درباره ما','تماس با ما']},
  {title:'راهنمای خرید',links:['نحوه ثبت سفارش','راهنمای انتخاب سایز','روش‌های ارسال','پیگیری سفارش']},
@@ -20,7 +36,7 @@ export default function App(){
    <section className="trust"><span>✦ کیفیت منتخب</span><span>◷ ارسال سریع</span><span>◇ پرداخت امن</span><span>↺ ضمانت بازگشت</span></section>
    <section className="products"><div className="heading"><div><small>THE EDIT</small><h2>محصولات منتخب</h2></div><span>تازه‌ترین انتخاب‌ها برای شما</span></div><div className="grid">{items.map((p,i)=><article key={i}><img src={p[2]} alt={p[0]}/><small>{p[3]}</small><h3>{p[0]}</h3><b>{p[1]} تومان</b><button onClick={()=>setCart([...cart,p])}>افزودن به سبد خرید +</button></article>)}</div></section>
   </>:<section className="products"><h2>{page}</h2>{page==='سبد خرید'?<>{cart.length?cart.map((p,i)=><p key={i}>{p[0]} — {p[1]} تومان</p>):<p>سبد خرید شما خالی است.</p>}<button className="dark" onClick={()=>alert('ثبت سفارش و پرداخت پس از راه‌اندازی بک‌اند و اتصال درگاه فعال می‌شود.')}>ادامه ثبت سفارش</button></>:<p>این بخش در نسخه تکمیلی از پنل مدیریت فروشگاه قابل تنظیم خواهد بود.</p>}</section>}
-  <footer className="site-footer">
+  <AdSlot campaign={adSlots.footer}/>\n  <footer className="site-footer">
    <div className="footer-main">
     <section className="footer-about"><b className="footer-logo">◈ نِمارا</b><p>فروشگاهی برای انتخابی ساده، مطمئن و خوش‌سلیقه. اطلاعات و هویت این بخش برای هر فروشگاه از پنل مدیریت قابل شخصی‌سازی خواهد بود.</p><div className="footer-social"><span>شبکه‌های اجتماعی:</span><span>لینک‌ها پس از تنظیم مدیر نمایش داده می‌شوند.</span></div></section>
     {footerGroups.map(group=><section className="footer-links" key={group.title}><h3>{group.title}</h3>{group.links.map(link=><button key={link} onClick={()=>go(link)}>{link}</button>)}</section>)}
