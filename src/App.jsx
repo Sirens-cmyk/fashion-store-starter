@@ -1,52 +1,58 @@
-import React,{useState}from'react';
-const items=[
- ['مانتو لینن بهاره','۱٬۲۸۰٬۰۰۰','https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=900&q=85','مانتو'],
- ['پیراهن مینیمال','۹۸۰٬۰۰۰','https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=85','پیراهن'],
- ['ست روزمره','۱٬۱۵۰٬۰۰۰','https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=900&q=85','ست']
+import React,{useEffect,useMemo,useState}from'react';
+
+const seedProducts=[
+{id:1,name:'مانتو لینن بهاره',price:1280000,category:'مانتو',image:'https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=900&q=85',description:'مانتو سبک و خنک با پارچه لینن؛ مناسب استفاده روزمره.'},
+{id:2,name:'پیراهن مینیمال',price:980000,category:'پیراهن',image:'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=85',description:'طراحی ساده و خوش‌فرم برای استایل روزانه.'},
+{id:3,name:'ست روزمره',price:1150000,category:'ست',image:'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=900&q=85',description:'ست کاربردی با ترکیب رنگ خنثی و طراحی مینیمال.'}
 ];
-// Advertising slots are optional and remain hidden until a store admin configures an approved campaign.
-const adSlots={
- homeAfterHero:null,
- homeBeforeFooter:null,
- footer:null
-};
-function AdSlot({campaign}) {
- if(!campaign?.enabled || !campaign?.image || !campaign?.href) return null;
- return <aside className="ad-slot" aria-label="تبلیغات">
-  <small>تبلیغات</small>
-  <a href={campaign.href} target="_blank" rel="noopener noreferrer">
-   <img src={campaign.image} alt={campaign.alt||campaign.title||'محتوای تبلیغاتی'}/>
-   <span><b>{campaign.title}</b>{campaign.description&&<em>{campaign.description}</em>}</span>
-  </a>
- </aside>;
-}
-const footerGroups=[
- {title:'دسترسی سریع',links:['صفحه اصلی','فروشگاه','درباره ما','تماس با ما']},
- {title:'راهنمای خرید',links:['نحوه ثبت سفارش','راهنمای انتخاب سایز','روش‌های ارسال','پیگیری سفارش']},
- {title:'پشتیبانی و قوانین',links:['پرسش‌های متداول','شرایط بازگشت کالا','قوانین و مقررات','حریم خصوصی']}
-];
+const seedSettings={brand:'نِمارا',announcement:'ارسال رایگان برای سفارش‌های بالای ۲ میلیون تومان',about:'فروشگاهی برای انتخابی ساده، مطمئن و خوش‌سلیقه.',phone:'۰۹۱۲۱۲۳۴۵۶۷',instagram:'https://instagram.com/',address:'تهران، نمونه دمو',copyright:'© تمامی حقوق این وب‌سایت محفوظ است.'};
+const seedAds=[];
+const money=n=>new Intl.NumberFormat('fa-IR').format(Number(n)||0)+' تومان';
+function load(key,fallback){try{const x=localStorage.getItem('nemara-demo-'+key);return x?JSON.parse(x):fallback}catch{return fallback}}
+function AdSlot({campaign}){if(!campaign?.enabled||!campaign.image||!campaign.href)return null;return <aside className="ad-slot"><small>تبلیغات</small><a href={campaign.href} target="_blank" rel="noreferrer"><img src={campaign.image} alt={campaign.title}/><span><b>{campaign.title}</b><em>{campaign.description}</em></span></a></aside>}
 export default function App(){
- const[cart,setCart]=useState([]),[page,setPage]=useState('خانه');
- const go=(name)=>setPage(name);
- return <>
-  <div className="bar">ارسال رایگان برای سفارش‌های بالای ۲ میلیون تومان</div>
-  <header><b className="logo">◈ نِمارا</b><nav>{['خانه','فروشگاه','درباره ما','تماس با ما'].map(x=><button key={x} onClick={()=>go(x)}>{x}</button>)}</nav><button className="cart" onClick={()=>go('سبد خرید')}>سبد خرید ({cart.length})</button></header>
-  {page==='خانه'||page==='فروشگاه'?<>
-   <section className="hero"><div><small>COLLECTION / 2026</small><h1>سادگی، <em>زیبایی</em> و انتخابی ماندگار</h1><p>مجموعه‌ای از پوشاک منتخب برای استایلی متفاوت؛ کیفیتی که در جزئیات دیده می‌شود.</p><button className="dark" onClick={()=>go('فروشگاه')}>مشاهده محصولات ←</button></div><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85" alt="مجموعه پوشاک"/></section>
-   <section className="trust"><span>✦ کیفیت منتخب</span><span>◷ ارسال سریع</span><span>◇ پرداخت امن</span><span>↺ ضمانت بازگشت</span></section>
-   <AdSlot campaign={adSlots.homeAfterHero}/>
-   <section className="products"><div className="heading"><div><small>THE EDIT</small><h2>محصولات منتخب</h2></div><span>تازه‌ترین انتخاب‌ها برای شما</span></div><div className="grid">{items.map((p,i)=><article key={i}><img src={p[2]} alt={p[0]}/><small>{p[3]}</small><h3>{p[0]}</h3><b>{p[1]} تومان</b><button onClick={()=>setCart([...cart,p])}>افزودن به سبد خرید +</button></article>)}</div></section>
-   <AdSlot campaign={adSlots.homeBeforeFooter}/>
-  </>:<section className="products"><h2>{page}</h2>{page==='سبد خرید'?<>{cart.length?cart.map((p,i)=><p key={i}>{p[0]} — {p[1]} تومان</p>):<p>سبد خرید شما خالی است.</p>}<button className="dark" onClick={()=>alert('ثبت سفارش و پرداخت پس از راه‌اندازی بک‌اند و اتصال درگاه فعال می‌شود.')}>ادامه ثبت سفارش</button></>:<p>این بخش در نسخه تکمیلی از پنل مدیریت فروشگاه قابل تنظیم خواهد بود.</p>}</section>}
-  <AdSlot campaign={adSlots.footer}/>
-  <footer className="site-footer">
-   <div className="footer-main">
-    <section className="footer-about"><b className="footer-logo">◈ نِمارا</b><p>فروشگاهی برای انتخابی ساده، مطمئن و خوش‌سلیقه. اطلاعات و هویت این بخش برای هر فروشگاه از پنل مدیریت قابل شخصی‌سازی خواهد بود.</p><div className="footer-social"><span>شبکه‌های اجتماعی:</span><span>لینک‌ها پس از تنظیم مدیر نمایش داده می‌شوند.</span></div></section>
-    {footerGroups.map(group=><section className="footer-links" key={group.title}><h3>{group.title}</h3>{group.links.map(link=><button key={link} onClick={()=>go(link)}>{link}</button>)}</section>)}
-    <section className="footer-contact"><h3>ارتباط با ما</h3><p>شماره تماس و نشانی فروشگاه از پنل مدیریت ثبت می‌شود.</p><p>پاسخ‌گویی به مشتریان در روزهای کاری</p></section>
-   </div>
-   <div className="footer-trust"><div><b>مجوزها و نمادهای اعتماد</b><p>نمادهای معتبر فروشگاه در این قسمت قرار می‌گیرند.</p></div><div className="trust-placeholders"><span>ای‌نماد: پس از دریافت مجوز</span><span>ساماندهی: در صورت دریافت</span><span>روش‌های پرداخت: پس از اتصال درگاه</span></div><small>هیچ نماد یا مجوزی بدون دریافت کد و لینک استعلام معتبر نمایش داده نمی‌شود.</small></div>
-   <div className="footer-bottom"><span>© تمامی حقوق این وب‌سایت محفوظ است.</span><span>قدرت‌گرفته از هسته فروشگاهی قابل شخصی‌سازی</span></div>
-  </footer>
- </>;
+ const[products,setProducts]=useState(()=>load('products',seedProducts));
+ const[settings,setSettings]=useState(()=>load('settings',seedSettings));
+ const[ads,setAds]=useState(()=>load('ads',seedAds));
+ const[banner,setBanner]=useState(()=>load('banner',{title:'سادگی، زیبایی و انتخابی ماندگار',subtitle:'مجموعه‌ای از پوشاک منتخب برای استایلی متفاوت؛ کیفیتی که در جزئیات دیده می‌شود.',image:'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85'}));
+ const[cart,setCart]=useState([]),[page,setPage]=useState('خانه'),[admin,setAdmin]=useState(false),[tab,setTab]=useState('داشبورد'),[query,setQuery]=useState(''),[category,setCategory]=useState('همه'),[notice,setNotice]=useState('');
+ const[productForm,setProductForm]=useState({name:'',price:'',category:'مانتو',image:'',description:''}),[editing,setEditing]=useState(null);
+ const[adForm,setAdForm]=useState({title:'',description:'',image:'',href:'',placement:'homeAfterHero',enabled:true});
+ const[orders]=useState([{id:'DEMO-1001',customer:'مشتری نمونه',total:2260000,status:'در انتظار پرداخت'},{id:'DEMO-1002',customer:'کاربر آزمایشی',total:980000,status:'لغو شده'}]);
+ useEffect(()=>{localStorage.setItem('nemara-demo-products',JSON.stringify(products))},[products]);
+ useEffect(()=>{localStorage.setItem('nemara-demo-settings',JSON.stringify(settings))},[settings]);
+ useEffect(()=>{localStorage.setItem('nemara-demo-ads',JSON.stringify(ads))},[ads]);
+ useEffect(()=>{localStorage.setItem('nemara-demo-banner',JSON.stringify(banner))},[banner]);
+ const categories=['همه',...new Set(products.map(p=>p.category))];
+ const filtered=useMemo(()=>products.filter(p=>(category==='همه'||p.category===category)&&p.name.toLowerCase().includes(query.toLowerCase())),[products,category,query]);
+ const adAt=place=>ads.filter(a=>a.enabled&&a.placement===place).map(a=><AdSlot key={a.id} campaign={a}/>);
+ const saveProduct=()=>{if(!productForm.name.trim()||Number(productForm.price)<=0){setNotice('نام و قیمت معتبر محصول را وارد کنید.');return}if(editing)setProducts(products.map(p=>p.id===editing?{...productForm,id:editing,price:Number(productForm.price)}:p));else setProducts([...products,{...productForm,id:Date.now(),price:Number(productForm.price)}]);setProductForm({name:'',price:'',category:'مانتو',image:'',description:''});setEditing(null);setNotice('محصول در دمو ذخیره شد.')};
+ const editProduct=p=>{setProductForm({...p,price:String(p.price)});setEditing(p.id);setTab('محصولات')};
+ const addAd=()=>{if(!adForm.title||!adForm.image||!adForm.href){setNotice('عنوان، تصویر و لینک مقصد تبلیغ الزامی است.');return}setAds([...ads,{...adForm,id:Date.now()}]);setAdForm({title:'',description:'',image:'',href:'',placement:'homeAfterHero',enabled:true});setNotice('جایگاه تبلیغاتی اضافه شد.')};
+ const updateSetting=(k,v)=>setSettings(s=>({...s,[k]:v}));
+ const go=name=>{setAdmin(false);setPage(name)};
+ return <div className="app-shell">
+  <div className="demo-ribbon">نسخهٔ نمایشی تعاملی — سفارش و پرداخت واقعی فعال نیست</div>
+  <div className="bar">{settings.announcement}</div>
+  <header><b className="logo">◈ {settings.brand}</b><nav>{['خانه','فروشگاه','درباره ما','تماس با ما'].map(x=><button key={x} onClick={()=>go(x)}>{x}</button>)}</nav><div className="header-actions"><button className="cart" onClick={()=>go('سبد خرید')}>سبد خرید ({cart.length})</button><button className="admin-entry" onClick={()=>{setAdmin(true);setTab('داشبورد')}}>مدیریت دمو ↗</button></div></header>
+  {admin?<main className="admin-wrap"><div className="admin-heading"><div><small>STORE CONTROL CENTER</small><h1>پنل مدیریت فروشگاه</h1><p>تغییرات این پنل فقط در مرورگر فعلی ذخیره می‌شوند.</p></div><button className="outline" onClick={()=>setAdmin(false)}>مشاهده فروشگاه ↗</button></div>
+   <div className="admin-layout"><aside className="admin-nav">{['داشبورد','محصولات','بنر صفحه اصلی','تبلیغات','تنظیمات فروشگاه','سفارش‌های دمو'].map(x=><button className={tab===x?'selected':''} key={x} onClick={()=>setTab(x)}>{x}</button>)}</aside>
+   <section className="admin-content">
+    {tab==='داشبورد'&&<><h2>خلاصه فروشگاه</h2><div className="stats"><div><small>محصولات ثبت‌شده</small><b>{products.length}</b></div><div><small>تبلیغات فعال</small><b>{ads.filter(a=>a.enabled).length}</b></div><div><small>سفارش نمونه</small><b>{orders.length}</b></div><div><small>وضعیت اتصال</small><b className="demo-status">حالت دمو</b></div></div><div className="admin-note"><b>راهنمای ارائه به کارفرما</b><p>از بخش محصولات، بنر، تبلیغات و تنظیمات استفاده کنید. تغییرات بلافاصله در فروشگاه اعمال و در همین مرورگر نگهداری می‌شوند. برای نسخهٔ واقعی باید بک‌اند، ورود امن مدیر و دیتابیس مستقل نصب شود.</p></div><button className="dark" onClick={()=>setAdmin(false)}>رفتن به پیش‌نمایش فروشگاه</button></>}
+    {tab==='محصولات'&&<><h2>{editing?'ویرایش محصول':'مدیریت محصولات'}</h2><div className="editor-grid"><label>نام محصول<input value={productForm.name} onChange={e=>setProductForm({...productForm,name:e.target.value})} placeholder="مثلاً مانتو کتان"/></label><label>قیمت (تومان)<input type="number" value={productForm.price} onChange={e=>setProductForm({...productForm,price:e.target.value})} placeholder="1250000"/></label><label>دسته‌بندی<input value={productForm.category} onChange={e=>setProductForm({...productForm,category:e.target.value})}/></label><label>آدرس تصویر<input value={productForm.image} onChange={e=>setProductForm({...productForm,image:e.target.value})} placeholder="https://..."/></label><label className="wide">توضیحات<textarea value={productForm.description} onChange={e=>setProductForm({...productForm,description:e.target.value})}/></label></div><div className="form-actions"><button className="dark" onClick={saveProduct}>{editing?'ذخیره ویرایش':'افزودن محصول'}</button>{editing&&<button className="outline" onClick={()=>{setEditing(null);setProductForm({name:'',price:'',category:'مانتو',image:'',description:''})}}>لغو</button>}</div><div className="admin-list">{products.map(p=><div className="admin-row" key={p.id}><img src={p.image} alt=""/><div><b>{p.name}</b><small>{money(p.price)} · {p.category}</small></div><button onClick={()=>editProduct(p)}>ویرایش</button><button className="danger" onClick={()=>setProducts(products.filter(x=>x.id!==p.id))}>حذف</button></div>)}</div></>}
+    {tab==='بنر صفحه اصلی'&&<><h2>تنظیم بنر اصلی</h2><div className="editor-grid"><label className="wide">تیتر بنر<input value={banner.title} onChange={e=>setBanner({...banner,title:e.target.value})}/></label><label className="wide">متن بنر<textarea value={banner.subtitle} onChange={e=>setBanner({...banner,subtitle:e.target.value})}/></label><label className="wide">آدرس تصویر<input value={banner.image} onChange={e=>setBanner({...banner,image:e.target.value})}/></label></div><p className="muted">پیش‌نمایش تصویر</p><img className="banner-preview" src={banner.image} alt="پیش‌نمایش بنر"/><p><button className="dark" onClick={()=>setNotice('بنر در پیش‌نمایش فروشگاه به‌روزرسانی شد.')}>ذخیره بنر</button></p></>}
+    {tab==='تبلیغات'&&<><h2>مدیریت جایگاه‌های تبلیغاتی</h2><p className="muted">اگر تبلیغ فعالی در جایگاه نباشد، هیچ فضای خالی نمایش داده نمی‌شود.</p><div className="editor-grid"><label>عنوان تبلیغ<input value={adForm.title} onChange={e=>setAdForm({...adForm,title:e.target.value})}/></label><label>لینک مقصد<input value={adForm.href} onChange={e=>setAdForm({...adForm,href:e.target.value})}/></label><label className="wide">آدرس تصویر<input value={adForm.image} onChange={e=>setAdForm({...adForm,image:e.target.value})}/></label><label className="wide">توضیحات<input value={adForm.description} onChange={e=>setAdForm({...adForm,description:e.target.value})}/></label><label>محل نمایش<select value={adForm.placement} onChange={e=>setAdForm({...adForm,placement:e.target.value})}><option value="homeAfterHero">زیر بنر اصلی</option><option value="homeBeforeFooter">قبل از فوتر</option><option value="footer">داخل فوتر</option></select></label></div><button className="dark" onClick={addAd}>افزودن تبلیغ</button><div className="admin-list">{ads.map(a=><div className="admin-row" key={a.id}><img src={a.image} alt=""/><div><b>{a.title}</b><small>{a.placement} · {a.enabled?'فعال':'غیرفعال'}</small></div><button onClick={()=>setAds(ads.map(x=>x.id===a.id?{...x,enabled:!x.enabled}:x))}>{a.enabled?'غیرفعال‌کردن':'فعال‌کردن'}</button><button className="danger" onClick={()=>setAds(ads.filter(x=>x.id!==a.id))}>حذف</button></div>)}</div></>}
+    {tab==='تنظیمات فروشگاه'&&<><h2>هویت و اطلاعات فروشگاه</h2><div className="editor-grid"><label>نام فروشگاه<input value={settings.brand} onChange={e=>updateSetting('brand',e.target.value)}/></label><label>متن نوار اطلاع‌رسانی<input value={settings.announcement} onChange={e=>updateSetting('announcement',e.target.value)}/></label><label>شماره تماس<input value={settings.phone} onChange={e=>updateSetting('phone',e.target.value)}/></label><label>اینستاگرام<input value={settings.instagram} onChange={e=>updateSetting('instagram',e.target.value)}/></label><label className="wide">نشانی<input value={settings.address} onChange={e=>updateSetting('address',e.target.value)}/></label><label className="wide">درباره فروشگاه<textarea value={settings.about} onChange={e=>updateSetting('about',e.target.value)}/></label><label className="wide">متن کپی‌رایت<input value={settings.copyright} onChange={e=>updateSetting('copyright',e.target.value)}/></label></div><p className="muted">نمادهای اعتماد و درگاه پرداخت در این دمو عمداً واقعی یا تأییدشده نمایش داده نمی‌شوند.</p></>}
+    {tab==='سفارش‌های دمو'&&<><h2>سفارش‌های آزمایشی</h2><p className="muted">این موارد دادهٔ نمونه‌اند و سفارش واقعی مشتری نیستند.</p>{orders.map(o=><div className="order-row" key={o.id}><b>{o.id}</b><span>{o.customer}</span><span>{money(o.total)}</span><small>{o.status}</small></div>)}</>}
+    {notice&&<p className="notice" role="status">{notice}</p>}
+   </section></div></main>:page==='خانه'||page==='فروشگاه'?<>
+   <section className="hero"><div><small>COLLECTION / 2026</small><h1>{banner.title}</h1><p>{banner.subtitle}</p><button className="dark" onClick={()=>go('فروشگاه')}>مشاهده محصولات ←</button></div><img src={banner.image} alt="مجموعه پوشاک"/></section>
+   <section className="trust"><span>✦ کیفیت منتخب</span><span>◷ ارسال سریع</span><span>◇ خرید آزمایشی</span><span>↺ ضمانت بازگشت</span></section>
+   {adAt('homeAfterHero')}
+   <section className="products"><div className="heading"><div><small>THE EDIT</small><h2>{page==='فروشگاه'?'فروشگاه محصولات':'محصولات منتخب'}</h2></div><span>تازه‌ترین انتخاب‌ها برای شما</span></div><div className="shop-tools"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="جستجوی محصول..."/><select value={category} onChange={e=>setCategory(e.target.value)}>{categories.map(c=><option key={c}>{c}</option>)}</select></div><div className="grid">{filtered.map(p=><article key={p.id}><img src={p.image} alt={p.name}/><small>{p.category}</small><h3>{p.name}</h3><b>{money(p.price)}</b><p className="product-desc">{p.description}</p><button onClick={()=>setCart([...cart,p])}>افزودن به سبد خرید +</button></article>)}</div>{!filtered.length&&<p>محصولی با این مشخصات پیدا نشد.</p>}</section>
+   {adAt('homeBeforeFooter')}
+  </>:<section className="products"><h2>{page}</h2>{page==='سبد خرید'?<>{cart.length?cart.map((p,i)=><div className="cart-row" key={i}><span>{p.name}</span><b>{money(p.price)}</b><button onClick={()=>setCart(cart.filter((_,j)=>j!==i))}>حذف</button></div>):<p>سبد خرید شما خالی است.</p>}<h3>جمع سبد: {money(cart.reduce((s,p)=>s+p.price,0))}</h3><button className="dark" onClick={()=>setNotice('این فقط دمو است؛ برای ثبت سفارش واقعی باید بک‌اند و درگاه اختصاصی راه‌اندازی شود.')}>ادامه ثبت سفارش آزمایشی</button>{notice&&<p className="notice">{notice}</p>}</>:page==='درباره ما'?<p>{settings.about}</p>:page==='تماس با ما'?<p>تلفن: {settings.phone} · نشانی: {settings.address}</p>:<p>این صفحه در نسخهٔ نمایشی قابل توسعه است.</p>}</section>}
+  {adAt('footer')}
+  <footer className="site-footer"><div className="footer-main"><section className="footer-about"><b className="footer-logo">◈ {settings.brand}</b><p>{settings.about}</p><div className="footer-social"><span>اینستاگرام: {settings.instagram}</span></div></section><section className="footer-links"><h3>دسترسی سریع</h3>{['خانه','فروشگاه','درباره ما','تماس با ما'].map(x=><button key={x} onClick={()=>go(x)}>{x}</button>)}</section><section className="footer-links"><h3>راهنمای خرید</h3>{['نحوه ثبت سفارش','راهنمای انتخاب سایز','روش‌های ارسال','پیگیری سفارش'].map(x=><button key={x} onClick={()=>go(x)}>{x}</button>)}</section><section className="footer-contact"><h3>ارتباط با ما</h3><p>{settings.phone}</p><p>{settings.address}</p></section></div><div className="footer-trust"><div><b>مجوزها و نمادهای اعتماد</b><p>فقط نمادهای معتبر پس از دریافت مجوز در این قسمت قرار می‌گیرند.</p></div><small>این نسخه نمایشی فاقد درگاه پرداخت و مجوز واقعی است.</small></div><div className="footer-bottom"><span>{settings.copyright}</span><button onClick={()=>{setAdmin(true);setTab('داشبورد')}}>ورود به مدیریت دمو</button></div></footer>
+ </div>
 }
