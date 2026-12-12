@@ -19,3 +19,29 @@
 .product-detail-page{max-width:1180px;margin:32px auto;padding:0 22px}.product-detail-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;margin-top:22px;background:#fff;border:1px solid #eee8df;border-radius:16px;padding:24px}.product-detail-layout>img{width:100%;max-height:620px;object-fit:contain;background:#f7f5f1;border-radius:12px}.product-detail-layout>div{padding:20px 0}.product-detail-layout h1{font-size:26px}.product-detail-layout strong{font-size:22px;color:#8a6a42}.product-detail-layout p{line-height:2.2;color:#666}.product-detail-layout .dark{margin-top:20px}
 .ai-chat-launcher{position:fixed;bottom:20px;left:20px;z-index:60;border:0;border-radius:28px;padding:14px 20px;background:#292a24;color:#fff;box-shadow:0 8px 30px #0003;cursor:pointer;font:inherit}.ai-chat-panel{position:fixed;bottom:82px;left:20px;z-index:61;width:min(370px,calc(100vw - 32px));height:min(520px,calc(100vh - 120px));background:#fff;border:1px solid #e8e1d6;border-radius:16px;box-shadow:0 16px 60px #0003;display:flex;flex-direction:column;overflow:hidden}.ai-chat-panel>header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#292a24;color:#fff}.ai-chat-panel>header button{color:#fff}.ai-chat-messages{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}.ai-chat-messages p{max-width:88%;padding:10px 12px;border-radius:12px;background:#f2efe9;font-size:12px;line-height:1.9;white-space:pre-wrap}.ai-chat-messages p.user{align-self:flex-start;background:#eee5d8}.ai-chat-panel form{display:flex;gap:8px;padding:12px;border-top:1px solid #eee}.ai-chat-panel input{flex:1;min-width:0;border:1px solid #e5dfd4;border-radius:9px;padding:10px;font:inherit;font-size:12px}.ai-chat-panel form button{background:#292a24;color:#fff;border-radius:8px;padding:0 14px}.feature-toggle{display:flex;align-items:center;gap:10px;margin:18px 0;font-size:13px}
 @media(max-width:700px){.product-detail-layout{grid-template-columns:1fr;padding:14px;gap:12px}.product-detail-layout h1{font-size:20px}.product-detail-layout>div{padding:8px 0}.ai-chat-launcher{bottom:14px;left:14px}.ai-chat-panel{bottom:74px;left:10px}}
+
+
+/* Guest support chat and operator inbox */
+.support-mode-switch{display:flex;gap:8px;padding:10px 12px;border-bottom:1px solid #eee8df;background:#faf9f6}
+.support-mode-switch button{flex:1;border:1px solid #e5dfd4;background:#fff;border-radius:8px;padding:9px;font:inherit;font-size:11px;color:#665b4a}
+.support-mode-switch button.active{background:#292a24;color:#fff;border-color:#292a24}
+.support-contact-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px 0}
+.support-contact-fields input{min-width:0;border:1px solid #e5dfd4;border-radius:8px;padding:9px;font:inherit;font-size:11px}
+.support-ticket-note{display:block;padding:8px 12px;color:#8b7a62;font-size:10px}
+.support-whatsapp{display:block;margin:0 12px 12px;padding:10px;text-align:center;text-decoration:none;background:#edf7ef;color:#277341;border-radius:8px;font-size:12px}
+.support-admin-layout{display:grid;grid-template-columns:minmax(220px,.75fr) minmax(0,1.5fr);gap:14px;margin-top:18px}
+.support-inbox-list,.support-admin-chat{background:#fff;border:1px solid #e8e3da;border-radius:12px;padding:12px;min-width:0}
+.support-inbox-list{display:flex;flex-direction:column;gap:8px;max-height:620px;overflow:auto}
+.support-inbox-list>button{display:grid;gap:5px;text-align:right;border:1px solid #eee8df;background:#fff;border-radius:9px;padding:12px;font:inherit;cursor:pointer}
+.support-inbox-list>button.active{border-color:#a1845d;background:#faf7f1}
+.support-inbox-list small{font-size:10px;color:#888}
+.support-admin-chat{display:flex;flex-direction:column;gap:12px}
+.support-admin-chat h3{margin:0;font-size:15px}
+.support-admin-messages{display:flex;flex-direction:column;gap:10px;min-height:220px;max-height:440px;overflow:auto;padding:8px;background:#faf9f6;border-radius:9px}
+.support-admin-messages p{max-width:85%;align-self:flex-start;display:grid;gap:5px;padding:10px 12px;margin:0;background:#f0ede7;border-radius:10px;font-size:12px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.support-admin-messages p.admin{align-self:flex-end;background:#eee5d8}
+.support-admin-messages small{font-size:9px;color:#999}
+.support-admin-chat form{display:flex;gap:8px}
+.support-admin-chat form input{flex:1;min-width:0;border:1px solid #e5dfd4;border-radius:8px;padding:10px;font:inherit;font-size:12px}
+.support-admin-chat form button{white-space:nowrap}
+@media(max-width:700px){.support-admin-layout{grid-template-columns:1fr}.support-inbox-list{max-height:220px}.support-contact-fields{grid-template-columns:1fr}.support-admin-chat form{flex-direction:column}.support-admin-chat form button{width:100%}}
