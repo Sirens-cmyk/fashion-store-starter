@@ -1,0 +1,13 @@
+{
+  "colors": {
+    "background": "#f8f7f4",
+    "surface": "#fbfaf8",
+    "text": "#252521",
+    "muted": "#77736b",
+    "accent": "#a1845d",
+    "dark": "#272823",
+    "border": "#e8e5de"
+  },
+  "font": "Vazirmatn",
+  "radius": "8px"
+}
