@@ -1,0 +1,36 @@
+{
+  "template": {
+    "id": "fashion-store-master",
+    "version": "1.0.0",
+    "mode": "demo",
+    "locale": "fa-IR",
+    "direction": "rtl"
+  },
+  "store": {
+    "brand": "نام فروشگاه شما",
+    "brandMark": "◈",
+    "announcement": "متن اطلاع‌رسانی فروشگاه را از پنل مدیریت تغییر دهید",
+    "about": "معرفی کوتاه کسب‌وکار شما در این قسمت قرار می‌گیرد.",
+    "phone": "شماره تماس",
+    "instagram": "https://instagram.com/",
+    "address": "نشانی فروشگاه",
+    "copyright": "© تمامی حقوق محفوظ است."
+  },
+  "hero": {
+    "eyebrow": "NEW COLLECTION",
+    "title": "استایل مخصوص شما",
+    "subtitle": "متن معرفی مجموعه و مزیت‌های فروشگاه را اینجا بنویسید.",
+    "image": "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85"
+  },
+  "features": [
+    "کیفیت منتخب",
+    "ارسال سریع",
+    "خرید آسان",
+    "پشتیبانی مشتریان"
+  ],
+  "policies": {
+    "shipping": "اطلاعات روش و زمان ارسال را وارد کنید.",
+    "returns": "شرایط مرجوعی فروشگاه را وارد کنید.",
+    "privacy": "سیاست حفظ حریم خصوصی را وارد کنید."
+  }
+}
