@@ -16,6 +16,9 @@ function App() {
   const [authChecked, setAuthChecked] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [authMode, setAuthMode] = useState('login');
+  const [authMessage, setAuthMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const [page, setPage] = useState('داشبورد');
   const [mobileNav, setMobileNav] = useState(false);
@@ -77,6 +80,19 @@ function App() {
     if(error) toast('ورود ناموفق بود؛ اطلاعات ورود را بررسی کنید.');
     else { setPassword(''); toast('ورود انجام شد؛ در حال بررسی مجوز مدیر…'); }
   };
+  const signUp = async e => {
+    e.preventDefault();
+    if (!email || password.length < 8) return toast('رمز عبور باید حداقل ۸ کاراکتر باشد.');
+    if (password !== confirmPassword) return toast('تکرار رمز عبور با رمز اصلی یکسان نیست.');
+    setBusy(true);
+    const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin } });
+    setBusy(false);
+    if (error) return toast('ثبت‌نام انجام نشد؛ ایمیل را بررسی کنید یا بعداً دوباره تلاش کنید.');
+    setPassword(''); setConfirmPassword('');
+    setAuthMessage(data.session ? 'حساب ساخته شد. برای ورود به مدیریت، مدیر اصلی باید دسترسی این حساب را تأیید کند.' : 'حساب ساخته شد. اگر تأیید ایمیل فعال باشد، لینک تأیید برای شما ارسال می‌شود. پس از تأیید، مدیر اصلی باید دسترسی مدیریت را فعال کند.');
+    toast('ثبت‌نام با موفقیت ارسال شد.');
+    if (!data.session) setAuthMode('login');
+  };
   const signOut = async () => { await supabase.auth.signOut(); setAuthorized(false); setPage('داشبورد'); };
   const saveProduct = async e => {
     e.preventDefault();
@@ -90,7 +106,7 @@ function App() {
   const removeProduct = async id => { if(!window.confirm('این محصول حذف شود؟')) return; const {error}=await supabase.from('products').delete().eq('id',id); if(error)return toast(error.message); await loadData(); toast('محصول حذف شد.'); };
 
   if (!isSupabaseConfigured) return <div className="setup"><ShieldCheck size={38}/><h1>اتصال پنل هنوز تنظیم نشده</h1><p>متغیرهای VITE_SUPABASE_URL و VITE_SUPABASE_PUBLISHABLE_KEY را در تنظیمات محیطی پروژه پنل وارد کنید.</p></div>;
-  if (!session) return <main className="login-screen"><section className="login-card"><div className="brand-mark">N</div><span className="eyebrow">NEMARA COMMERCE</span><h1>ورود به پنل مدیریت</h1><p>برای ادامه، با حساب مدیر فروشگاه وارد شوید.</p><form onSubmit={signIn}><label>ایمیل<input type="email" autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)} required/></label><label>رمز عبور<input type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required/></label><button className="primary" disabled={busy}>{busy?'در حال ورود…':'ورود امن به پنل'}</button></form><small><ShieldCheck size={14}/> دسترسی فقط برای مدیران تأییدشده</small></section></main>;
+  if (!session) return <main className="login-screen"><section className="login-card"><div className="brand-mark">N</div><span className="eyebrow">NEMARA COMMERCE</span><div className="auth-tabs"><button type="button" className={authMode==='login'?'selected':''} onClick={()=>{setAuthMode('login');setAuthMessage('');}}>ورود</button><button type="button" className={authMode==='signup'?'selected':''} onClick={()=>{setAuthMode('signup');setAuthMessage('');}}>ثبت‌نام</button></div><h1>{authMode==='login'?'ورود به پنل مدیریت':'ساخت حساب کاربری'}</h1><p>{authMode==='login'?'برای ادامه، ایمیل و رمز عبور حساب خود را وارد کنید.':'با ایمیل و رمز عبور یک حساب بسازید؛ فعال‌سازی دسترسی مدیریت جداگانه انجام می‌شود.'}</p>{authMessage&&<div className="auth-message">{authMessage}</div>}<form onSubmit={authMode==='login'?signIn:signUp}><label>ایمیل<input type="email" autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)} required/></label><label>رمز عبور<input type="password" autoComplete={authMode==='login'?'current-password':'new-password'} minLength={8} value={password} onChange={e=>setPassword(e.target.value)} required/></label>{authMode==='signup'&&<label>تکرار رمز عبور<input type="password" autoComplete="new-password" minLength={8} value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} required/></label>}<button className="primary" disabled={busy}>{busy?'لطفاً صبر کنید…':authMode==='login'?'ورود امن به پنل':'ثبت‌نام و ساخت حساب'}</button></form><small><ShieldCheck size={14}/> ثبت‌نام به‌تنهایی مجوز مدیریت ایجاد نمی‌کند.</small></section></main>;
   if (!authChecked) return <div className="loading-screen">در حال بررسی دسترسی…</div>;
   if (!authorized) return <div className="setup"><AlertCircle size={38}/><h1>این حساب دسترسی مدیریت ندارد</h1><p>ورود موفق بود، اما حساب شما در فهرست مدیران فعال فروشگاه ثبت نشده است.</p><button className="secondary" onClick={signOut}>خروج از حساب</button></div>;
 
