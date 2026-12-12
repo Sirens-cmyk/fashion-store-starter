@@ -36,8 +36,8 @@ FastAPI + SQLAlchemy + PostgreSQL is included under `backend/`. Docker Compose s
 Do not share one database between unrelated client stores. Each customer gets an independent project/database, credentials, domain, and storage.
 
 ## Not yet production-ready
-- Frontend Supabase client integration and admin UI wiring are not complete.
-- Admin user invitation/creation and assigning the first owner in `store_admins` are not complete.
+- Frontend Supabase client and a first admin UI slice are connected on the demo branch. Product, banner, ad campaign, store settings, and order-list screens are present; production validation is still required.
+- The first owner account has been created in Supabase Auth and assigned in `store_admins` for the demo project.
 - Storage bucket and upload policies still need to be provisioned through Storage API/Dashboard.
 - Product image upload, order creation/checkout, payment provider callbacks, stock reservation, customer accounts, email/SMS, shipping/tax, backup restore tests, observability and end-to-end security tests remain to be implemented.
 - No real payment is enabled. Orders are not live checkout.
