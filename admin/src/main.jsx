@@ -19,6 +19,7 @@ function App() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [authMode, setAuthMode] = useState('login');
   const [authMessage, setAuthMessage] = useState('');
+  const [recoveryMode, setRecoveryMode] = useState(false);
   const [busy, setBusy] = useState(false);
   const [page, setPage] = useState('داشبورد');
   const [mobileNav, setMobileNav] = useState(false);
@@ -49,7 +50,7 @@ function App() {
   useEffect(() => {
     if (!supabase) { setAuthChecked(true); return; }
     supabase.auth.getSession().then(({data}) => setSession(data.session));
-    const { data:{subscription} } = supabase.auth.onAuthStateChange((_event, next) => setSession(next));
+    const { data:{subscription} } = supabase.auth.onAuthStateChange((event, next) => { setSession(next); if (event === 'PASSWORD_RECOVERY') setRecoveryMode(true); });
     return () => subscription.unsubscribe();
   }, []);
 
@@ -80,6 +81,28 @@ function App() {
     if(error) toast('ورود ناموفق بود؛ اطلاعات ورود را بررسی کنید.');
     else { setPassword(''); toast('ورود انجام شد؛ در حال بررسی مجوز مدیر…'); }
   };
+  const sendPasswordReset = async e => {
+    e.preventDefault();
+    if (!email) return toast('ابتدا ایمیل حساب را وارد کنید.');
+    setBusy(true);
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin });
+    setBusy(false);
+    if (error) return toast('ارسال لینک بازیابی انجام نشد؛ تنظیمات ایمیل و آدرس بازگشت Supabase باید بررسی شود.');
+    setAuthMessage('اگر این ایمیل ثبت شده باشد، لینک بازیابی ارسال می‌شود. پوشه Spam را هم بررسی کنید.');
+    setAuthMode('login');
+  };
+  const updateRecoveredPassword = async e => {
+    e.preventDefault();
+    if (password.length < 8) return toast('رمز جدید باید حداقل ۸ کاراکتر باشد.');
+    if (password !== confirmPassword) return toast('تکرار رمز با رمز جدید یکسان نیست.');
+    setBusy(true);
+    const { error } = await supabase.auth.updateUser({ password });
+    setBusy(false);
+    if (error) return toast('تغییر رمز انجام نشد؛ لینک ممکن است منقضی شده باشد.');
+    setPassword(''); setConfirmPassword(''); setRecoveryMode(false);
+    await supabase.auth.signOut();
+    setSession(null); setAuthMessage('رمز با موفقیت تغییر کرد. اکنون با رمز جدید وارد شوید.'); setAuthMode('login');
+  };
   const signUp = async e => {
     e.preventDefault();
     if (!email || password.length < 8) return toast('رمز عبور باید حداقل ۸ کاراکتر باشد.');
@@ -106,7 +129,8 @@ function App() {
   const removeProduct = async id => { if(!window.confirm('این محصول حذف شود؟')) return; const {error}=await supabase.from('products').delete().eq('id',id); if(error)return toast(error.message); await loadData(); toast('محصول حذف شد.'); };
 
   if (!isSupabaseConfigured) return <div className="setup"><ShieldCheck size={38}/><h1>اتصال پنل هنوز تنظیم نشده</h1><p>متغیرهای VITE_SUPABASE_URL و VITE_SUPABASE_PUBLISHABLE_KEY را در تنظیمات محیطی پروژه پنل وارد کنید.</p></div>;
-  if (!session) return <main className="login-screen"><section className="login-card"><div className="brand-mark">N</div><span className="eyebrow">NEMARA COMMERCE</span><div className="auth-tabs"><button type="button" className={authMode==='login'?'selected':''} onClick={()=>{setAuthMode('login');setAuthMessage('');}}>ورود</button><button type="button" className={authMode==='signup'?'selected':''} onClick={()=>{setAuthMode('signup');setAuthMessage('');}}>ثبت‌نام</button></div><h1>{authMode==='login'?'ورود به پنل مدیریت':'ساخت حساب کاربری'}</h1><p>{authMode==='login'?'برای ادامه، ایمیل و رمز عبور حساب خود را وارد کنید.':'با ایمیل و رمز عبور یک حساب بسازید؛ فعال‌سازی دسترسی مدیریت جداگانه انجام می‌شود.'}</p>{authMessage&&<div className="auth-message">{authMessage}</div>}<form onSubmit={authMode==='login'?signIn:signUp}><label>ایمیل<input type="email" autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)} required/></label><label>رمز عبور<input type="password" autoComplete={authMode==='login'?'current-password':'new-password'} minLength={8} value={password} onChange={e=>setPassword(e.target.value)} required/></label>{authMode==='signup'&&<label>تکرار رمز عبور<input type="password" autoComplete="new-password" minLength={8} value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} required/></label>}<button className="primary" disabled={busy}>{busy?'لطفاً صبر کنید…':authMode==='login'?'ورود امن به پنل':'ثبت‌نام و ساخت حساب'}</button></form><small><ShieldCheck size={14}/> ثبت‌نام به‌تنهایی مجوز مدیریت ایجاد نمی‌کند.</small></section></main>;
+  if (recoveryMode) return <main className="login-screen"><section className="login-card"><div className="brand-mark">N</div><span className="eyebrow">NEMARA COMMERCE</span><h1>تنظیم رمز عبور جدید</h1><p>رمز جدید را وارد و تکرار کنید.</p><form onSubmit={updateRecoveredPassword}><label>رمز جدید<input type="password" autoComplete="new-password" minLength={8} value={password} onChange={e=>setPassword(e.target.value)} required/></label><label>تکرار رمز جدید<input type="password" autoComplete="new-password" minLength={8} value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} required/></label><button className="primary" disabled={busy}>{busy?'در حال ذخیره…':'ذخیره رمز جدید'}</button></form></section></main>;
+  if (!session) return <main className="login-screen"><section className="login-card"><div className="brand-mark">N</div><span className="eyebrow">NEMARA COMMERCE</span><div className="auth-tabs"><button type="button" className={authMode==='login'?'selected':''} onClick={()=>{setAuthMode('login');setAuthMessage('');}}>ورود</button><button type="button" className={authMode==='signup'?'selected':''} onClick={()=>{setAuthMode('signup');setAuthMessage('');}}>ثبت‌نام</button></div><h1>{authMode==='login'?'ورود به پنل مدیریت':authMode==='signup'?'ساخت حساب کاربری':'بازیابی رمز عبور'}</h1><p>{authMode==='login'?'ایمیل و رمز عبور حساب خود را وارد کنید.':authMode==='signup'?'یک حساب بسازید؛ فعال‌سازی دسترسی مدیریت جداگانه انجام می‌شود.':'ایمیل حساب را وارد کنید تا لینک بازیابی ارسال شود.'}</p>{authMessage&&<div className="auth-message">{authMessage}</div>}{authMode==='forgot'?<form onSubmit={sendPasswordReset}><label>ایمیل<input type="email" value={email} onChange={e=>setEmail(e.target.value)} required/></label><button className="primary" disabled={busy}>{busy?'در حال ارسال…':'ارسال لینک بازیابی'}</button><button type="button" className="auth-link" onClick={()=>setAuthMode('login')}>بازگشت به ورود</button></form>:<form onSubmit={authMode==='login'?signIn:signUp}><label>ایمیل<input type="email" value={email} onChange={e=>setEmail(e.target.value)} required/></label><label>رمز عبور<input type="password" minLength={8} value={password} onChange={e=>setPassword(e.target.value)} required/></label>{authMode==='signup'&&<label>تکرار رمز عبور<input type="password" minLength={8} value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} required/></label>}{authMode==='login'&&<button type="button" className="auth-link" onClick={()=>{setAuthMode('forgot');setAuthMessage('');}}>رمز عبور را فراموش کرده‌ام</button>}<button className="primary" disabled={busy}>{busy?'لطفاً صبر کنید…':authMode==='login'?'ورود امن به پنل':'ثبت‌نام و ساخت حساب'}</button></form>}<small><ShieldCheck size={14}/> ثبت‌نام به‌تنهایی مجوز مدیریت ایجاد نمی‌کند.</small></section></main>;
   if (!authChecked) return <div className="loading-screen">در حال بررسی دسترسی…</div>;
   if (!authorized) return <div className="setup"><AlertCircle size={38}/><h1>این حساب دسترسی مدیریت ندارد</h1><p>ورود موفق بود، اما حساب شما در فهرست مدیران فعال فروشگاه ثبت نشده است.</p><button className="secondary" onClick={signOut}>خروج از حساب</button></div>;
 
