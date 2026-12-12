@@ -24,6 +24,7 @@ export default function App(){
  const[orders,setOrders]=useState([]),[selectedOrder,setSelectedOrder]=useState(null),[selectedItems,setSelectedItems]=useState([]),[orderSearch,setOrderSearch]=useState(''),[orderBusy,setOrderBusy]=useState(false),[trackingForm,setTrackingForm]=useState({shipping_carrier:'',tracking_number:''});
  const[checkout,setCheckout]=useState({name:'',phone:'',email:'',city:'',address:'',postalCode:'',notes:''});
  const[orderReceipt,setOrderReceipt]=useState(null);
+ const[selectedProduct,setSelectedProduct]=useState(null),[blogEnabled,setBlogEnabled]=useState(false),[blogPosts,setBlogPosts]=useState([]),[chatOpen,setChatOpen]=useState(false),[chatInput,setChatInput]=useState(''),[chatMessages,setChatMessages]=useState([{role:'assistant',content:'سلام! درباره محصولات، قیمت و موجودی از من بپرسید.'}]),[chatBusy,setChatBusy]=useState(false);
  const[checkoutBusy,setCheckoutBusy]=useState(false);
  useEffect(()=>{try{localStorage.setItem('nemara-cart',JSON.stringify(cart))}catch{}},[cart]);
  const cartCount=cart.reduce((n,line)=>n+line.quantity,0);
