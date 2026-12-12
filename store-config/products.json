@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "محصول نمونه اول",
+    "price": 1250000,
+    "category": "دسته اول",
+    "image": "https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=900&q=85",
+    "description": "توضیحات محصول را اینجا وارد کنید."
+  },
+  {
+    "id": 2,
+    "name": "محصول نمونه دوم",
+    "price": 980000,
+    "category": "دسته دوم",
+    "image": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=85",
+    "description": "توضیحات محصول را اینجا وارد کنید."
+  },
+  {
+    "id": 3,
+    "name": "محصول نمونه سوم",
+    "price": 1150000,
+    "category": "دسته سوم",
+    "image": "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=900&q=85",
+    "description": "توضیحات محصول را اینجا وارد کنید."
+  }
+]
