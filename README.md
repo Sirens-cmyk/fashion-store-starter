@@ -1,51 +1,47 @@
-# قالب مادر فروشگاه اینترنتی
+# Fashion Store Master Template
 
-این مخزن از پروژهٔ نمایشی نمارا منشعب شده و به‌عنوان پایهٔ قابل‌سفارشی‌سازی برای ساخت فروشگاه‌های مستقل مشتریان نگهداری می‌شود.
+Reusable Persian/RTL storefront starter. The NEMARA demo branch remains separate and unchanged.
 
-## مخزن و محیط‌ها
-- `feature/full-store-foundation`: نسخهٔ نمایشی نمارا؛ برای نمونه‌کار نگه داشته شود.
-- `product/master-template-v1`: توسعهٔ قالب مادر؛ تغییرات محصول ابتدا اینجا انجام می‌شود.
-- هر مشتری باید از یک نسخهٔ مشخص (tag/release) کپی یا fork مستقل داشته باشد؛ از یک دیتابیس مشترک برای چند مشتری استفاده نشود.
-- Vercel برای پیش‌نمایش و نمونه‌کار است. استقرار نهایی مشتری روی VPS/دامنهٔ خودش انجام می‌شود.
+## Branches
+- `feature/full-store-foundation`: public-facing NEMARA demo.
+- `product/master-template-v1`: reusable master template and backend foundation.
 
-## شخصی‌سازی سریع
-اطلاعات اولیه را در این فایل‌ها تنظیم کنید:
-- `store-config/store.json`: برند، متن‌ها، بنر، تماس، نشانی و سیاست‌ها.
-- `store-config/products.json`: محصولات نمونه.
-- `store-config/theme.json`: رنگ‌ها و ظاهر.
+## Supabase demo project
+- Project: `nemara-store-demo`
+- Region: `eu-central-1` (Frankfurt)
+- Project ref: `ucbtvjjiwebsbwcwrzbw`
+- API URL: `https://ucbtvjjiwebsbwcwrzbw.supabase.co`
+- The publishable key is intentionally not committed. Copy it from Supabase Project Settings > API Keys into `VITE_SUPABASE_PUBLISHABLE_KEY`.
+- Never expose a `service_role` or secret key in browser code or Git.
 
-## اجرا
+Database schema has been initialized and RLS enabled on all application tables: store_settings, store_admins, categories, products, banners, ad_campaigns, orders, order_items. Initial NEMARA settings row is seeded. A follow-up migration combines read/admin policies and adds the missing order_items product index.
+
+## Local frontend
 ```bash
 npm install
 npm run dev
 npm run build
-npm run preview
 ```
+Set Vite variables in local `.env.local` (not committed):
+`VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`.
 
-## وضعیت قابلیت‌ها
-### موجود در قالب فعلی
-- رابط فارسی و راست‌چین، واکنش‌گرا
-- نمایش محصولات، جستجو و فیلتر دسته‌بندی
-- سبد خرید نمایشی
-- پنل نمایشی برای محصولات، بنر، تبلیغات و اطلاعات فروشگاه
-- ذخیرهٔ تغییرات دمو در مرورگر همان دستگاه
-- داده‌های اولیهٔ برند و محصولات جدا از کامپوننت و در فایل‌های تنظیمات
+## Backend foundation
+FastAPI + SQLAlchemy + PostgreSQL is included under `backend/`. Docker Compose starts a separate PostgreSQL/API stack for a client VPS deployment. This is an alternative deployment mode; it is not automatically synchronized with Supabase.
 
-### پیش از فروش/استقرار واقعی باید تکمیل و آزموده شود
-- بک‌اند و دیتابیس مستقل هر مشتری
-- ورود امن مدیر با نقش‌ها و نشست امن
-- آپلود واقعی تصاویر به فضای ذخیره‌سازی سرور
-- مدیریت کامل محصول، تنوع/سایز/رنگ، موجودی و قیمت
-- سبد خرید پایدار و ثبت سفارش سمت سرور
-- اتصال درگاه پرداخت و تأیید تراکنش سمت سرور
-- وضعیت‌ها، فاکتور، لغو/مرجوعی و اعلان سفارش
-- ارسال، مالیات/هزینه‌ها و تنظیمات فروشگاه
-- صفحات کامل قوانین، حریم خصوصی، تماس و درباره ما
-- پشتیبان‌گیری، گزارش خطا، امنیت، تست موبایل/دسکتاپ و تست پذیرش
-- حذف همهٔ داده‌های نمونه و نشان‌های نمایشی پیش از تحویل مشتری
+## Client deployment modes
+- `DEMO_SUPABASE`: this NEMARA Supabase project for demo/testing only.
+- `CLIENT_VPS`: separate PostgreSQL and API per customer.
+- `CLIENT_SUPABASE`: separate Supabase project per customer.
 
-## خط قرمز انتشار
-این قالب تا قبل از تکمیل موارد بالا «قالب پایه/دمو» است و نباید به‌عنوان فروشگاه عملیاتی با پرداخت و سفارش واقعی فروخته شود. هیچ نماد اعتماد، مجوز یا درگاه پرداختی را بدون اعتبارسنجی واقعی نمایش ندهید.
+Do not share one database between unrelated client stores. Each customer gets an independent project/database, credentials, domain, and storage.
 
-## تحویل هر مشتری
-برای هر مشتری یک مخزن/نسخه و دیتابیس مستقل، دامنه و متغیرهای محیطی مستقل بسازید. secrets را در Git ذخیره نکنید؛ از `.env.example` به‌عنوان الگو استفاده کنید.
+## Not yet production-ready
+- Frontend Supabase client integration and admin UI wiring are not complete.
+- Admin user invitation/creation and assigning the first owner in `store_admins` are not complete.
+- Storage bucket and upload policies still need to be provisioned through Storage API/Dashboard.
+- Product image upload, order creation/checkout, payment provider callbacks, stock reservation, customer accounts, email/SMS, shipping/tax, backup restore tests, observability and end-to-end security tests remain to be implemented.
+- No real payment is enabled. Orders are not live checkout.
+- Do not use fake trust badges or payment marks.
+
+## Production gate
+Treat as an initialized database + reusable code foundation, not a finished production ecommerce platform, until the remaining items above are implemented and tested.
