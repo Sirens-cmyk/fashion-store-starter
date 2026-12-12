@@ -19,7 +19,10 @@ export default function App(){
  const[productForm,setProductForm]=useState({name:'',price:'',category:'مانتو',image:'',description:''}),[editing,setEditing]=useState(null);
  const[adForm,setAdForm]=useState({title:'',description:'',image:'',href:'',placement:'homeAfterHero',enabled:true});
  const[settingsForm,setSettingsForm]=useState(fallbackSettings);
- const[orders,setOrders]=useState([]);\n const[checkout,setCheckout]=useState({name:'',phone:'',email:'',city:'',address:'',postalCode:'',notes:''});\n const[orderReceipt,setOrderReceipt]=useState(null);\n const[checkoutBusy,setCheckoutBusy]=useState(false);
+ const[orders,setOrders]=useState([]);
+ const[checkout,setCheckout]=useState({name:'',phone:'',email:'',city:'',address:'',postalCode:'',notes:''});
+ const[orderReceipt,setOrderReceipt]=useState(null);
+ const[checkoutBusy,setCheckoutBusy]=useState(false);
  useEffect(()=>{try{localStorage.setItem('nemara-cart',JSON.stringify(cart))}catch{}},[cart]);
  const cartCount=cart.reduce((n,line)=>n+line.quantity,0);
  const cartTotal=cart.reduce((n,line)=>n+(Number(line.product.price)||0)*line.quantity,0);
