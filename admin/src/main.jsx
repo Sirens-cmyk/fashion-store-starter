@@ -85,7 +85,7 @@ function App() {
     e.preventDefault();
     if (!email) return toast('ابتدا ایمیل حساب را وارد کنید.');
     setBusy(true);
-    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin });
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: 'https://nemara-admin-green.vercel.app' });
     setBusy(false);
     if (error) return toast('ارسال لینک بازیابی انجام نشد؛ تنظیمات ایمیل و آدرس بازگشت Supabase باید بررسی شود.');
     setAuthMessage('اگر این ایمیل ثبت شده باشد، لینک بازیابی ارسال می‌شود. پوشه Spam را هم بررسی کنید.');
