@@ -1,28 +1,26 @@
 import React,{useEffect,useMemo,useState}from'react';
+import storeConfig from '../store-config/store.json';
+import productConfig from '../store-config/products.json';
 
-const seedProducts=[
-{id:1,name:'مانتو لینن بهاره',price:1280000,category:'مانتو',image:'https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=900&q=85',description:'مانتو سبک و خنک با پارچه لینن؛ مناسب استفاده روزمره.'},
-{id:2,name:'پیراهن مینیمال',price:980000,category:'پیراهن',image:'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=85',description:'طراحی ساده و خوش‌فرم برای استایل روزانه.'},
-{id:3,name:'ست روزمره',price:1150000,category:'ست',image:'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=900&q=85',description:'ست کاربردی با ترکیب رنگ خنثی و طراحی مینیمال.'}
-];
-const seedSettings={brand:'نِمارا',announcement:'ارسال رایگان برای سفارش‌های بالای ۲ میلیون تومان',about:'فروشگاهی برای انتخابی ساده، مطمئن و خوش‌سلیقه.',phone:'۰۹۱۲۱۲۳۴۵۶۷',instagram:'https://instagram.com/',address:'تهران، نمونه دمو',copyright:'© تمامی حقوق این وب‌سایت محفوظ است.'};
+const seedProducts=productConfig;
+const seedSettings={brand:storeConfig.store.brand,announcement:storeConfig.store.announcement,about:storeConfig.store.about,phone:storeConfig.store.phone,instagram:storeConfig.store.instagram,address:storeConfig.store.address,copyright:storeConfig.store.copyright};
 const seedAds=[];
 const money=n=>new Intl.NumberFormat('fa-IR').format(Number(n)||0)+' تومان';
-function load(key,fallback){try{const x=localStorage.getItem('nemara-demo-'+key);return x?JSON.parse(x):fallback}catch{return fallback}}
+function load(key,fallback){try{const x=localStorage.getItem('store-template-demo-'+key);return x?JSON.parse(x):fallback}catch{return fallback}}
 function AdSlot({campaign}){if(!campaign?.enabled||!campaign.image||!campaign.href)return null;return <aside className="ad-slot"><small>تبلیغات</small><a href={campaign.href} target="_blank" rel="noreferrer"><img src={campaign.image} alt={campaign.title}/><span><b>{campaign.title}</b><em>{campaign.description}</em></span></a></aside>}
 export default function App(){
  const[products,setProducts]=useState(()=>load('products',seedProducts));
  const[settings,setSettings]=useState(()=>load('settings',seedSettings));
  const[ads,setAds]=useState(()=>load('ads',seedAds));
- const[banner,setBanner]=useState(()=>load('banner',{title:'سادگی، زیبایی و انتخابی ماندگار',subtitle:'مجموعه‌ای از پوشاک منتخب برای استایلی متفاوت؛ کیفیتی که در جزئیات دیده می‌شود.',image:'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85'}));
+ const[banner,setBanner]=useState(()=>load('banner',{title:storeConfig.hero.title,subtitle:storeConfig.hero.subtitle,image:storeConfig.hero.image}));
  const[cart,setCart]=useState([]),[page,setPage]=useState('خانه'),[admin,setAdmin]=useState(false),[tab,setTab]=useState('داشبورد'),[query,setQuery]=useState(''),[category,setCategory]=useState('همه'),[notice,setNotice]=useState('');
  const[productForm,setProductForm]=useState({name:'',price:'',category:'مانتو',image:'',description:''}),[editing,setEditing]=useState(null);
  const[adForm,setAdForm]=useState({title:'',description:'',image:'',href:'',placement:'homeAfterHero',enabled:true});
  const[orders]=useState([{id:'DEMO-1001',customer:'مشتری نمونه',total:2260000,status:'در انتظار پرداخت'},{id:'DEMO-1002',customer:'کاربر آزمایشی',total:980000,status:'لغو شده'}]);
- useEffect(()=>{localStorage.setItem('nemara-demo-products',JSON.stringify(products))},[products]);
- useEffect(()=>{localStorage.setItem('nemara-demo-settings',JSON.stringify(settings))},[settings]);
- useEffect(()=>{localStorage.setItem('nemara-demo-ads',JSON.stringify(ads))},[ads]);
- useEffect(()=>{localStorage.setItem('nemara-demo-banner',JSON.stringify(banner))},[banner]);
+ useEffect(()=>{localStorage.setItem('store-template-demo-products',JSON.stringify(products))},[products]);
+ useEffect(()=>{localStorage.setItem('store-template-demo-settings',JSON.stringify(settings))},[settings]);
+ useEffect(()=>{localStorage.setItem('store-template-demo-ads',JSON.stringify(ads))},[ads]);
+ useEffect(()=>{localStorage.setItem('store-template-demo-banner',JSON.stringify(banner))},[banner]);
  const categories=['همه',...new Set(products.map(p=>p.category))];
  const filtered=useMemo(()=>products.filter(p=>(category==='همه'||p.category===category)&&p.name.toLowerCase().includes(query.toLowerCase())),[products,category,query]);
  const adAt=place=>ads.filter(a=>a.enabled&&a.placement===place).map(a=><AdSlot key={a.id} campaign={a}/>);
@@ -32,7 +30,7 @@ export default function App(){
  const updateSetting=(k,v)=>setSettings(s=>({...s,[k]:v}));
  const go=name=>{setAdmin(false);setPage(name)};
  return <div className="app-shell">
-  <div className="demo-ribbon">نسخهٔ نمایشی تعاملی — سفارش و پرداخت واقعی فعال نیست</div>
+  <div className="demo-ribbon">قالب فروشگاهی قابل سفارشی‌سازی — نسخهٔ دمو</div>
   <div className="bar">{settings.announcement}</div>
   <header><b className="logo">◈ {settings.brand}</b><nav>{['خانه','فروشگاه','درباره ما','تماس با ما'].map(x=><button key={x} onClick={()=>go(x)}>{x}</button>)}</nav><div className="header-actions"><button className="cart" onClick={()=>go('سبد خرید')}>سبد خرید ({cart.length})</button><button className="admin-entry" onClick={()=>{setAdmin(true);setTab('داشبورد')}}>مدیریت دمو ↗</button></div></header>
   {admin?<main className="admin-wrap"><div className="admin-heading"><div><small>STORE CONTROL CENTER</small><h1>پنل مدیریت فروشگاه</h1><p>تغییرات این پنل فقط در مرورگر فعلی ذخیره می‌شوند.</p></div><button className="outline" onClick={()=>setAdmin(false)}>مشاهده فروشگاه ↗</button></div>
@@ -46,7 +44,7 @@ export default function App(){
     {tab==='سفارش‌های دمو'&&<><h2>سفارش‌های آزمایشی</h2><p className="muted">این موارد دادهٔ نمونه‌اند و سفارش واقعی مشتری نیستند.</p>{orders.map(o=><div className="order-row" key={o.id}><b>{o.id}</b><span>{o.customer}</span><span>{money(o.total)}</span><small>{o.status}</small></div>)}</>}
     {notice&&<p className="notice" role="status">{notice}</p>}
    </section></div></main>:page==='خانه'||page==='فروشگاه'?<>
-   <section className="hero"><div><small>COLLECTION / 2026</small><h1>{banner.title}</h1><p>{banner.subtitle}</p><button className="dark" onClick={()=>go('فروشگاه')}>مشاهده محصولات ←</button></div><img src={banner.image} alt="مجموعه پوشاک"/></section>
+   <section className="hero"><div><small>{storeConfig.hero.eyebrow}</small><h1>{banner.title}</h1><p>{banner.subtitle}</p><button className="dark" onClick={()=>go('فروشگاه')}>مشاهده محصولات ←</button></div><img src={banner.image} alt="مجموعه پوشاک"/></section>
    <section className="trust"><span>✦ کیفیت منتخب</span><span>◷ ارسال سریع</span><span>◇ خرید آزمایشی</span><span>↺ ضمانت بازگشت</span></section>
    {adAt('homeAfterHero')}
    <section className="products"><div className="heading"><div><small>THE EDIT</small><h2>{page==='فروشگاه'?'فروشگاه محصولات':'محصولات منتخب'}</h2></div><span>تازه‌ترین انتخاب‌ها برای شما</span></div><div className="shop-tools"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="جستجوی محصول..."/><select value={category} onChange={e=>setCategory(e.target.value)}>{categories.map(c=><option key={c}>{c}</option>)}</select></div><div className="grid">{filtered.map(p=><article key={p.id}><img src={p.image} alt={p.name}/><small>{p.category}</small><h3>{p.name}</h3><b>{money(p.price)}</b><p className="product-desc">{p.description}</p><button onClick={()=>setCart([...cart,p])}>افزودن به سبد خرید +</button></article>)}</div>{!filtered.length&&<p>محصولی با این مشخصات پیدا نشد.</p>}</section>
