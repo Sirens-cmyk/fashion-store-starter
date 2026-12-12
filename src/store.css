@@ -45,3 +45,5 @@
 .support-admin-chat form input{flex:1;min-width:0;border:1px solid #e5dfd4;border-radius:8px;padding:10px;font:inherit;font-size:12px}
 .support-admin-chat form button{white-space:nowrap}
 @media(max-width:700px){.support-admin-layout{grid-template-columns:1fr}.support-inbox-list{max-height:220px}.support-contact-fields{grid-template-columns:1fr}.support-admin-chat form{flex-direction:column}.support-admin-chat form button{width:100%}}
+
+.support-welcome{grid-column:1/-1;display:grid;gap:5px;padding:10px 12px;background:#f7f4ed;border:1px solid #ebe3d6;border-radius:9px;color:#62533e;font-size:11px;line-height:1.9}.support-welcome small{color:#8b7a62;font-size:10px}.support-handoff,.support-new-chat{margin:8px 12px;padding:9px 12px;border:1px solid #d9cbb6;border-radius:8px;color:#765d3b;background:#fff;font:inherit;font-size:11px}.support-admin-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.support-admin-actions button{margin:0}
