@@ -14,4 +14,4 @@ Standalone administration app for the Nemara storefront.
 - Database RLS policies remain the final authorization boundary.
 
 ## Deployment
-Deploy this directory as a separate Vercel project with Root Directory set to `admin`.
+This app is deployed as a separate Vercel project named `nemara-admin`, using this directory as its Root Directory. It shares the Nemara Supabase project with the storefront but has its own deployment and interface.
