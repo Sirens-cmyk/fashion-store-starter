@@ -26,7 +26,7 @@ export default function App(){
  const loadStore=async()=>{
   if(!supabase){setLoading(false);return}
   const [pr,st,ba,ad]=await Promise.all([
-   supabase.from('products').select('*').eq('active',true).order('created_at',{ascending:false}),
+   supabase.from('products').select('*').order('created_at',{ascending:false}),
    supabase.from('store_settings').select('*').eq('store_key','default').maybeSingle(),
    supabase.from('banners').select('*').eq('active',true).eq('placement','home_hero').order('sort_order').limit(1).maybeSingle(),
    supabase.from('ad_campaigns').select('*').eq('enabled',true).order('priority',{ascending:false})
@@ -53,7 +53,8 @@ export default function App(){
  const openAdmin=()=>{setAdmin(true);setTab('داشبورد');setNotice('')};
  const saveProduct=async()=>{
   if(!productForm.name.trim()||Number(productForm.price)<=0)return notify('نام و قیمت معتبر وارد کنید.');
-  const payload={name:productForm.name.trim(),slug:editing?undefined:slug(productForm.name),description:productForm.description||'',price:Number(productForm.price),images:productForm.image?[productForm.image]:[],attributes:{category:productForm.category||'بدون دسته'},active:true};
+  const payload={name:productForm.name.trim(),description:productForm.description||'',price:Number(productForm.price),images:productForm.image?[productForm.image]:[],attributes:{category:productForm.category||'بدون دسته'},active:true};
+  if(!editing)payload.slug=slug(productForm.name);
   const q=editing?supabase.from('products').update(payload).eq('id',editing):supabase.from('products').insert(payload);
   const {error}=await q.select().single();if(error)return notify('ذخیره محصول ناموفق بود: '+error.message);
   setProductForm({name:'',price:'',category:'مانتو',image:'',description:''});setEditing(null);await loadStore();notify('محصول در دیتابیس ذخیره شد.');
