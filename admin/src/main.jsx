@@ -56,10 +56,15 @@ function App() {
 
   useEffect(() => {
     let live = true;
+    setAuthChecked(false);
     (async () => {
       if (!supabase || !session?.user) { if(live){setAuthorized(false);setAuthChecked(true);} return; }
       const { data, error } = await supabase.from('store_admins').select('user_id').eq('user_id',session.user.id).eq('active',true).maybeSingle();
-      if(live){setAuthorized(Boolean(data && !error));setAuthChecked(true);}
+      if(live){
+        setAuthorized(Boolean(data && !error));
+        setAuthChecked(true);
+        if (error) console.error('Admin permission check failed:', error.message);
+      }
     })();
     return () => { live = false; };
   }, [session]);
