@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/magazine/:slug",
-      "destination": "/index.html"
+      "destination": "/api/blog?slug=$1"
     },
     {
       "source": "/magazine",
