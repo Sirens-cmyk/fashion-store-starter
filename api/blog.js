@@ -5,7 +5,7 @@ const setMeta = (html, selector, tag) => {
 };
 const setProperty = (html, property, content) => {
   const tag = '<meta property="' + property + '" content="' + escapeHtml(content) + '">';
-  const re = new RegExp('<meta[^>]*property=["\\']' + property.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\$&') + '["\\'][^>]*>', 'i');
+  const re = new RegExp('<meta[^>]*property=["\\\\']' + property + '["\\\\'][^>]*>', 'i');
   return re.test(html) ? html.replace(re, tag) : html.replace('</head>', tag + '</head>');
 };
 export default async function handler(req, res) {
@@ -26,7 +26,7 @@ export default async function handler(req, res) {
       published_at: 'lte.' + new Date().toISOString(),
       limit: '1'
     });
-    const articleResponse = await fetch(supabaseUrl.replace(/\\/$/, '') + '/rest/v1/blog_posts?' + query.toString(), {
+    const articleResponse = await fetch(supabaseUrl.replace(/\/$/, '') + '/rest/v1/blog_posts?' + query.toString(), {
       headers: { apikey: anonKey, Authorization: 'Bearer ' + anonKey }
     });
     if (!articleResponse.ok) throw new Error('Could not load published article');
@@ -34,9 +34,9 @@ export default async function handler(req, res) {
     if (!rows.length) return res.status(404).setHeader('Content-Type', 'text/html; charset=utf-8').send(html);
     const article = rows[0];
     const title = article.seo_title || article.title;
-    const description = (article.seo_description || article.excerpt || String(article.content || '').slice(0, 155)).replace(/\\s+/g, ' ').trim();
+    const description = (article.seo_description || article.excerpt || String(article.content || '').slice(0, 155)).replace(/\s+/g, ' ').trim();
     const canonical = origin + '/magazine/' + encodeURIComponent(article.slug);
-    html = html.replace(/<title[^>]*>[\\s\\S]*?<\\/title>/i, '<title>' + escapeHtml(title) + '</title>');
+    html = html.replace(/<title[^>]*>[\s\S]*?<\/title>/i, '<title>' + escapeHtml(title) + '</title>');
     html = setMeta(html, 'name=["\\']description["\\']', '<meta name="description" content="' + escapeHtml(description) + '">');
     html = setProperty(html, 'og:title', title);
     html = setProperty(html, 'og:description', description);
