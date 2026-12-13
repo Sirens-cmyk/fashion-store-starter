@@ -1,5 +1,6 @@
 import React from 'react';
 import { getTheme, DEFAULT_THEME_ID } from './registry.js';
+import './theme-engine.css';
 
 export function normalizeStorefrontProduct(product) {
   const attributes = product?.attributes || {};
