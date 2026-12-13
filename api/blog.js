@@ -5,7 +5,7 @@ const setMeta = (html, selector, tag) => {
 };
 const setProperty = (html, property, content) => {
   const tag = '<meta property="' + property + '" content="' + escapeHtml(content) + '">';
-  const re = new RegExp('<meta[^>]*property=["\\\\']' + property + '["\\\\'][^>]*>', 'i');
+  const re = new RegExp("<meta[^>]*property=[\"']" + property + "[\"'][^>]*>", 'i');
   return re.test(html) ? html.replace(re, tag) : html.replace('</head>', tag + '</head>');
 };
 export default async function handler(req, res) {
@@ -37,7 +37,7 @@ export default async function handler(req, res) {
     const description = (article.seo_description || article.excerpt || String(article.content || '').slice(0, 155)).replace(/\s+/g, ' ').trim();
     const canonical = origin + '/magazine/' + encodeURIComponent(article.slug);
     html = html.replace(/<title[^>]*>[\s\S]*?<\/title>/i, '<title>' + escapeHtml(title) + '</title>');
-    html = setMeta(html, 'name=["\\']description["\\']', '<meta name="description" content="' + escapeHtml(description) + '">');
+    html = setMeta(html, "name=[\"']description[\"']", '<meta name="description" content="' + escapeHtml(description) + '">');
     html = setProperty(html, 'og:title', title);
     html = setProperty(html, 'og:description', description);
     html = setProperty(html, 'og:type', 'article');
