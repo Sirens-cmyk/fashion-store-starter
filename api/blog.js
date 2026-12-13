@@ -14,7 +14,7 @@ export default async function handler(req, res) {
   const origin = (req.headers['x-forwarded-proto'] || 'https') + '://' + req.headers.host;
   try {
     const pageResponse = await fetch(origin + '/');
-    if (!pageResponse.ok) throw new Error('Could not load application shell');
+    if (!pageResponse.ok) throw new Error('Could not load application shell: HTTP ' + pageResponse.status);
     let html = await pageResponse.text();
     const supabaseUrl = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL;
     const anonKey = process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY;
@@ -29,7 +29,10 @@ export default async function handler(req, res) {
     const articleResponse = await fetch(supabaseUrl.replace(/\/$/, '') + '/rest/v1/blog_posts?' + query.toString(), {
       headers: { apikey: anonKey, Authorization: 'Bearer ' + anonKey }
     });
-    if (!articleResponse.ok) throw new Error('Could not load published article');
+    if (!articleResponse.ok) {
+      const detail = (await articleResponse.text()).slice(0, 500);
+      throw new Error('Supabase article query failed: HTTP ' + articleResponse.status + ' ' + detail);
+    }
     const rows = await articleResponse.json();
     if (!rows.length) return res.status(404).setHeader('Content-Type', 'text/html; charset=utf-8').send(html);
     const article = rows[0];
