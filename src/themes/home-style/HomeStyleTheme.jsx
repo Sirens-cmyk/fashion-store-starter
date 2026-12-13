@@ -17,7 +17,7 @@ const heroTitle=banner.title||'آرامش را به خانه بیاورید.';
 const categories=['همه محصولات','ملحفه','روتختی','لحاف','پتو','اکسسوری خواب'];
 const filtered=useMemo(()=>catalog.filter(p=>(category==='همه محصولات'||p.category===category)&&p.name.includes(query)),[catalog,category,query]);
 const count=externalCartCount??cart.reduce((n,x)=>n+x.qty,0),total=cart.reduce((n,x)=>n+x.product.price*x.qty,0);
-const add=p=>{if(onAddToCart){onAddToCart(p);setToast('محصول به سبد خرید اضافه شد');return;}setCart(c=>{const f=c.find(x=>x.product.id===p.id);return f?c.map(x=>x.product.id===p.id?{...x,qty:x.qty+1}:x):[...c,{product:p,qty:1}]});setToast('محصول به سبد خرید اضافه شد');window.setTimeout(()=>setToast(''),2200)};
+const add=p=>{if(onAddToCart)onAddToCart(p);setCart(c=>{const f=c.find(x=>x.product.id===p.id);return f?c.map(x=>x.product.id===p.id?{...x,qty:x.qty+1}:x):[...c,{product:p,qty:1}]});setToast('محصول به سبد خرید اضافه شد');window.setTimeout(()=>setToast(''),2200)};
 return <div className="hs" dir="rtl">
 <div className="hs-announcement">ارسال رایگان برای سفارش‌های بالای ۵ میلیون تومان <span>✦</span> تجربه‌ای آرام‌تر برای خواب بهتر</div>
 <header className="hs-header"><button className="hs-menu" onClick={()=>setMenu(!menu)}>☰</button><nav className={menu?'hs-nav open':'hs-nav'}><a href="#shop">فروشگاه</a><a href="#collections">کالکشن‌ها</a><a href="#story">داستان ما</a><a href="#journal">مجله خواب</a></nav><a className="hs-wordmark" href="#top">{shopName}<small>POWERED BY NEMARA</small></a><div className="hs-actions"><button onClick={()=>document.getElementById('hs-search')?.focus()}>⌕</button><button className="hs-bag" onClick={()=>document.getElementById('hs-cart')?.scrollIntoView({behavior:'smooth'})}>سبد خرید <b>{count}</b></button></div></header>
