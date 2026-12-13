@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/magazine/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/magazine",
+      "destination": "/index.html"
+    }
+  ]
+}
