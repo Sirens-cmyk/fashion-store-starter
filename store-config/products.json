@@ -5,7 +5,9 @@
     "price": 1890000,
     "category": "مانتو",
     "image": "https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=900&q=85",
-    "description": "مانتو سبک و خوش‌دوخت با طراحی مینیمال؛ مناسب استایل روزمره."
+    "description": "مانتو سبک و خوش‌دوخت با طراحی مینیمال؛ مناسب استایل روزمره.",
+    "stock": 20,
+    "active": true
   },
   {
     "id": 2,
@@ -13,7 +15,9 @@
     "price": 1250000,
     "category": "شومیز",
     "image": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=85",
-    "description": "شومیز ساده و شیک با فرم آزاد و کاربردی."
+    "description": "شومیز ساده و شیک با فرم آزاد و کاربردی.",
+    "stock": 20,
+    "active": true
   },
   {
     "id": 3,
@@ -21,7 +25,9 @@
     "price": 2150000,
     "category": "پیراهن",
     "image": "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=900&q=85",
-    "description": "پیراهن زنانه با استایل راحت و ظاهری مدرن."
+    "description": "پیراهن زنانه با استایل راحت و ظاهری مدرن.",
+    "stock": 20,
+    "active": true
   },
   {
     "id": 4,
@@ -29,6 +35,8 @@
     "price": 1690000,
     "category": "ست لباس",
     "image": "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85",
-    "description": "ترکیبی برای استایل روزانه و خرید آسان."
+    "description": "ترکیبی برای استایل روزانه و خرید آسان.",
+    "stock": 20,
+    "active": true
   }
 ]
