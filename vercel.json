@@ -7,6 +7,10 @@
     {
       "source": "/magazine",
       "destination": "/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }
