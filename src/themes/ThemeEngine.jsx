@@ -25,6 +25,7 @@ export default function ThemeEngine({
   settings = {},
   banner = {},
   onAddToCart,
+  onOpenCart,
   cartCount = 0
 }) {
   const theme = getTheme(themeId);
@@ -36,6 +37,7 @@ export default function ThemeEngine({
     settings={settings}
     banner={banner}
     onAddToCart={onAddToCart}
+    onOpenCart={onOpenCart}
     cartCount={cartCount}
   />;
 }
