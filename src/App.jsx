@@ -2,10 +2,10 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { createClient } from '@supabase/supabase-js';
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || import.meta.env.VITE_SUPABASE_ANON_KEY;
 const BUCKET = 'nemara-studio-media';
-const supabase = SUPABASE_URL && SUPABASE_ANON_KEY
-  ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+const supabase = SUPABASE_URL && SUPABASE_KEY
+  ? createClient(SUPABASE_URL, SUPABASE_KEY)
   : null;
 
 const stores = [
@@ -133,8 +133,7 @@ export default function App(){
     const {error}=await supabase.storage.from(BUCKET).remove([path]);
     if(error){setNotice('حذف تصویر انجام نشد؛ دسترسی مدیر را بررسی کن.');setBusySlot('');return;}
     setImages(v=>{const n={...v};delete n[k];return n;});
-    setBusySlot('');
-    setNotice('تصویر از فضای خصوصی حذف شد.');
+    setBusySlot('');setNotice('تصویر از فضای خصوصی حذف شد.');
   }
 
   if(!authReady)return <div className="loading">در حال بررسی نشست مدیر…</div>;
