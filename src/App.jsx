@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { createClient } from '@supabase/supabase-js';
 import ClientStores from './ClientStores.jsx';
 import TenantStorefront from './TenantStorefront.jsx';
+import TenantAdmin from './TenantAdmin.jsx';
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || import.meta.env.VITE_SUPABASE_ANON_KEY;
@@ -157,6 +158,7 @@ function AdminStudio(){
 export default function App(){
   const path = window.location.pathname;
   if(path === '/studio' || path.startsWith('/studio/')) return <AdminStudio/>;
+  if(path.startsWith('/admin/')) return <TenantAdmin slug={decodeURIComponent(path.split('/')[2] || '')}/>;
   const slug = path.startsWith('/store/') ? decodeURIComponent(path.split('/')[2] || '') : 'aria-demo';
   return <TenantStorefront slug={slug}/>;
 }
