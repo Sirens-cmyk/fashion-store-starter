@@ -34,7 +34,8 @@ export default function TenantAdmin({slug}){
    db.from('tenant_blog_posts').select('*').eq('store_id',s.id).order('created_at',{ascending:false}),
    db.from('tenant_support_conversations').select('*').eq('store_id',s.id).order('last_message_at',{ascending:false}),
    db.from('tenant_coupons').select('*').eq('store_id',s.id).order('created_at',{ascending:false}),
-   db.from('tenant_settings').select('*').eq('store_id',s.id).maybeSingle()
+   db.from('tenant_settings').select('*').eq('store_id',s.id).maybeSingle(),
+   db.from('tenant_order_items').select('order_id,product_name,quantity').eq('store_id',s.id)
   ]);
   const failed=[products,categories,orders,posts,tickets,coupons,sett,orderItems].find(x=>x.error);
   if(failed){setError('بخشی از اطلاعات پنل بارگذاری نشد؛ دسترسی‌ها یا migration را بررسی کنید.');setLoading(false);return;}
