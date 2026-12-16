@@ -156,6 +156,7 @@ function AdminStudio(){
 
 export default function App(){
   const path = window.location.pathname;
-  if(path.startsWith('/store/')) return <TenantStorefront slug={decodeURIComponent(path.split('/')[2] || '')}/>;
-  return <AdminStudio/>;
+  if(path === '/studio' || path.startsWith('/studio/')) return <AdminStudio/>;
+  const slug = path.startsWith('/store/') ? decodeURIComponent(path.split('/')[2] || '') : 'aria-demo';
+  return <TenantStorefront slug={slug}/>;
 }
