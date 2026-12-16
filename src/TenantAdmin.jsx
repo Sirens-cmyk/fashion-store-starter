@@ -39,7 +39,8 @@ export default function TenantAdmin({slug}){
   ]);
   const failed=[products,categories,orders,posts,tickets,coupons,sett,orderItems].find(x=>x.error);
   if(failed){setError('بخشی از اطلاعات پنل بارگذاری نشد؛ دسترسی‌ها یا migration را بررسی کنید.');setLoading(false);return;}
-  const itemsByOrder=(orderItems.data||[]).reduce((acc,item)=>{(acc[item.order_id] ||= []).push(item);return acc;},{});\n  setData({products:products.data||[],categories:categories.data||[],orders:(orders.data||[]).map(o=>({...o,items:itemsByOrder[o.id]||[]})),posts:posts.data||[],tickets:tickets.data||[],coupons:coupons.data||[]});
+  const itemsByOrder=(orderItems.data||[]).reduce((acc,item)=>{(acc[item.order_id] ||= []).push(item);return acc;},{});
+  setData({products:products.data||[],categories:categories.data||[],orders:(orders.data||[]).map(o=>({...o,items:itemsByOrder[o.id]||[]})),posts:posts.data||[],tickets:tickets.data||[],coupons:coupons.data||[]});
   if(sett.data)setSettings(v=>({...v,...sett.data}));
   setLoading(false);
  }
