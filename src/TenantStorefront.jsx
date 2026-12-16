@@ -10,7 +10,8 @@ const initialCheckout={customer_name:'',customer_phone:'',customer_email:'',city
 export default function TenantStorefront({slug}){
  const [store,setStore]=useState(null),[categories,setCategories]=useState([]),[products,setProducts]=useState([]),[posts,setPosts]=useState([]),[settings,setSettings]=useState({});
  const [activeCategory,setActiveCategory]=useState('all'),[cart,setCart]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState('');
- const [checkout,setCheckout]=useState(initialCheckout),[checkoutOpen,setCheckoutOpen]=useState(false),[placing,setPlacing]=useState(false),[checkoutError,setCheckoutError]=useState(''),[orderResult,setOrderResult]=useState(null);\n const [trackForm,setTrackForm]=useState({order_number:'',customer_phone:''}),[orderPhone,setOrderPhone]=useState(''),[trackedOrder,setTrackedOrder]=useState(null),[trackError,setTrackError]=useState(''),[tracking,setTracking]=useState(false);
+ const [checkout,setCheckout]=useState(initialCheckout),[checkoutOpen,setCheckoutOpen]=useState(false),[placing,setPlacing]=useState(false),[checkoutError,setCheckoutError]=useState(''),[orderResult,setOrderResult]=useState(null);
+ const [trackForm,setTrackForm]=useState({order_number:'',customer_phone:''}),[orderPhone,setOrderPhone]=useState(''),[trackedOrder,setTrackedOrder]=useState(null),[trackError,setTrackError]=useState(''),[tracking,setTracking]=useState(false);
  useEffect(()=>{let live=true;async function load(){if(!db){setError('اتصال فروشگاه به پایگاه داده تنظیم نشده است.');setLoading(false);return;}setLoading(true);setError('');
  const {data:shop,error:shopError}=await db.from('platform_stores').select('*').eq('slug',slug).eq('status','active').maybeSingle();
  if(shopError||!shop){if(live){setError('فروشگاه پیدا نشد یا هنوز فعال نیست.');setLoading(false);}return;}
@@ -29,7 +30,8 @@ export default function TenantStorefront({slug}){
  const totalQty=cart.reduce((n,x)=>n+x.qty,0);
  function add(p){setCart(old=>{const f=old.find(x=>x.id===p.id);return f?old.map(x=>x.id===p.id?{...x,qty:Math.min(x.qty+1,p.stock)}:x):[...old,{id:p.id,name:p.name,price:Number(p.price),qty:1,stock:p.stock}];});setOrderResult(null);}
  function changeQty(id,qty){setCart(old=>old.map(x=>x.id===id?{...x,qty:Math.max(1,Math.min(Number(qty)||1,x.stock))}:x));}
- async function trackOrder(e){e.preventDefault();setTracking(true);setTrackError('');setTrackedOrder(null);const {data,error}=await db.rpc('track_tenant_guest_order',{p_store_slug:slug,p_order_number:Number(trackForm.order_number),p_customer_phone:trackForm.customer_phone});setTracking(false);if(error){setTrackError(error.message||'پیگیری سفارش انجام نشد.');return;}setTrackedOrder(data);}\n async function placeOrder(e){e.preventDefault();setCheckoutError('');if(!cart.length)return;setPlacing(true);
+ async function trackOrder(e){e.preventDefault();setTracking(true);setTrackError('');setTrackedOrder(null);const {data,error}=await db.rpc('track_tenant_guest_order',{p_store_slug:slug,p_order_number:Number(trackForm.order_number),p_customer_phone:trackForm.customer_phone});setTracking(false);if(error){setTrackError(error.message||'پیگیری سفارش انجام نشد.');return;}setTrackedOrder(data);}
+ async function placeOrder(e){e.preventDefault();setCheckoutError('');if(!cart.length)return;setPlacing(true);
  const payload={p_store_slug:slug,p_customer_name:checkout.customer_name,p_customer_phone:checkout.customer_phone,p_customer_email:checkout.customer_email||null,p_shipping_address:{province:checkout.province,city:checkout.city,address:checkout.address,postal_code:checkout.postal_code},p_items:cart.map(x=>({product_id:x.id,quantity:x.qty})),p_notes:checkout.notes||null,p_coupon_code:checkout.coupon_code||null,p_payment_method:checkout.payment_method};
  const {data,error}=await db.rpc('create_tenant_guest_order',payload);
  setPlacing(false);if(error){setCheckoutError(error.message||'ثبت سفارش انجام نشد. دوباره تلاش کن.');return;}
