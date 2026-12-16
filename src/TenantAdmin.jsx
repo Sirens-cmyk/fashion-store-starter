@@ -26,7 +26,7 @@ export default function TenantAdmin({slug}){
   if(!admin && (!member?.active||!['owner','manager','editor'].includes(member.role))){setError('این حساب به پنل این فروشگاه دسترسی ندارد.');setLoading(false);return;}
   setStore(s);
   const [products,orders,posts,tickets,coupons,sett] = await Promise.all([
-   db.from('tenant_products').select('id,name,price,stock,status,created_at').eq('store_id',s.id).order('created_at',{ascending:false}),
+   db.from('tenant_products').select('*').eq('store_id',s.id).order('created_at',{ascending:false}),
    db.from('tenant_orders').select('id,order_number,customer_name,customer_phone,total_amount,status,payment_status,created_at').eq('store_id',s.id).order('created_at',{ascending:false}),
    db.from('tenant_blog_posts').select('*').eq('store_id',s.id).order('created_at',{ascending:false}),
    db.from('tenant_support_conversations').select('*').eq('store_id',s.id).order('last_message_at',{ascending:false}),
