@@ -10,7 +10,7 @@ const initialCheckout={customer_name:'',customer_phone:'',customer_email:'',city
 export default function TenantStorefront({slug}){
  const [store,setStore]=useState(null),[categories,setCategories]=useState([]),[products,setProducts]=useState([]),[posts,setPosts]=useState([]),[settings,setSettings]=useState({});
  const [activeCategory,setActiveCategory]=useState('all'),[cart,setCart]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState('');
- const [checkout,setCheckout]=useState(initialCheckout),[checkoutOpen,setCheckoutOpen]=useState(false),[placing,setPlacing]=useState(false),[checkoutError,setCheckoutError]=useState(''),[orderResult,setOrderResult]=useState(null);\n const [trackForm,setTrackForm]=useState({order_number:'',customer_phone:''}),[trackedOrder,setTrackedOrder]=useState(null),[trackError,setTrackError]=useState(''),[tracking,setTracking]=useState(false);
+ const [checkout,setCheckout]=useState(initialCheckout),[checkoutOpen,setCheckoutOpen]=useState(false),[placing,setPlacing]=useState(false),[checkoutError,setCheckoutError]=useState(''),[orderResult,setOrderResult]=useState(null);\n const [trackForm,setTrackForm]=useState({order_number:'',customer_phone:''}),[orderPhone,setOrderPhone]=useState(''),[trackedOrder,setTrackedOrder]=useState(null),[trackError,setTrackError]=useState(''),[tracking,setTracking]=useState(false);
  useEffect(()=>{let live=true;async function load(){if(!db){setError('اتصال فروشگاه به پایگاه داده تنظیم نشده است.');setLoading(false);return;}setLoading(true);setError('');
  const {data:shop,error:shopError}=await db.from('platform_stores').select('*').eq('slug',slug).eq('status','active').maybeSingle();
  if(shopError||!shop){if(live){setError('فروشگاه پیدا نشد یا هنوز فعال نیست.');setLoading(false);}return;}
@@ -33,7 +33,7 @@ export default function TenantStorefront({slug}){
  const payload={p_store_slug:slug,p_customer_name:checkout.customer_name,p_customer_phone:checkout.customer_phone,p_customer_email:checkout.customer_email||null,p_shipping_address:{province:checkout.province,city:checkout.city,address:checkout.address,postal_code:checkout.postal_code},p_items:cart.map(x=>({product_id:x.id,quantity:x.qty})),p_notes:checkout.notes||null,p_coupon_code:checkout.coupon_code||null,p_payment_method:checkout.payment_method};
  const {data,error}=await db.rpc('create_tenant_guest_order',payload);
  setPlacing(false);if(error){setCheckoutError(error.message||'ثبت سفارش انجام نشد. دوباره تلاش کن.');return;}
- setOrderResult(data);setCart([]);setCheckoutOpen(false);setCheckout(initialCheckout);window.scrollTo({top:0,behavior:'smooth'});
+ setOrderPhone(checkout.customer_phone);setOrderResult(data);setCart([]);setCheckoutOpen(false);setCheckout(initialCheckout);window.scrollTo({top:0,behavior:'smooth'});
  }
  if(loading)return <div className="tenant-state">در حال بارگذاری فروشگاه…</div>;
  if(error)return <div className="tenant-state"><h2>فروشگاه در دسترس نیست</h2><p>{error}</p><a href="/">بازگشت به نمارا</a></div>;
