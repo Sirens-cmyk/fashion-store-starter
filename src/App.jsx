@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { createClient } from '@supabase/supabase-js';
+import ClientStores from './ClientStores.jsx';
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || import.meta.env.VITE_SUPABASE_ANON_KEY;
@@ -140,7 +141,7 @@ export default function App(){
   if(!authorized)return <Login onLogin={login} busy={busy} error={authError} configured={!!supabase}/>;
 
   return <div className="nemara" style={{'--accent':s.accent,'--surface':s.bg}}>
-    <div className="studio"><b>استودیوی خصوصی نمارا</b><span>کتابخانه نمونه‌های فروشگاهی</span><button onClick={logout}>خروج مدیر</button></div>
+    <div className="studio"><b>استودیوی خصوصی نمارا</b><span>کتابخانه نمونه‌های فروشگاهی</span><button onClick={logout}>خروج مدیر</button></div><ClientStores supabase={supabase}/>
     <section className="library"><div className="libhead"><div><small>NEMARA PRIVATE STUDIO</small><h1>نمونه فروشگاه‌ها</h1></div><span className="admin-pill">مدیر وارد شده است</span></div><div className="tabs">{stores.map(x=><button className={id===x.id?'chosen':''} key={x.id} onClick={()=>{setId(x.id);setCart([]);setNotice('')}}>{x.name}</button>)}</div><p className="hint">تصاویر این نمونه‌ها خصوصی‌اند و فقط مدیر واردشده می‌تواند آن‌ها را بارگذاری، تعویض یا حذف کند.</p>{notice&&<p className="notice">{notice}</p>}</section>
     <header><div className="brand">{s.brand}<small>فروشگاه اینترنتی</small></div><nav><a href="#top">خانه</a><a href="#cats">دسته‌بندی‌ها</a><a href="#products">محصولات</a><a href="#footer">درباره ما</a></nav><button className="cart">سبد خرید ({cart.length})</button></header>
     <main id="top"><section className="hero"><div><small className="eyebrow">{s.name} / COLLECTION</small><h2>{s.title}</h2><p>{s.desc}</p><a href="#products">مشاهده مجموعه ←</a></div><Media value={images[slotKey(id,'hero')]} label="جایگاه تصویر اصلی فروشگاه" admin onUpload={e=>{upload('hero',e.target.files?.[0]);e.target.value='';}} onRemove={()=>remove('hero')} busy={busySlot===slotKey(id,'hero')}/></section>
