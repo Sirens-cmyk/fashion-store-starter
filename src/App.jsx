@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { createClient } from '@supabase/supabase-js';
 import ClientStores from './ClientStores.jsx';
+import TenantStorefront from './TenantStorefront.jsx';
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || import.meta.env.VITE_SUPABASE_ANON_KEY;
@@ -41,7 +42,7 @@ function Login({onLogin,busy,error,configured}) {
   </form></main>;
 }
 
-export default function App(){
+function AdminStudio(){
   const [id,setId]=useState('digital');
   const [user,setUser]=useState(null);
   const [authorized,setAuthorized]=useState(false);
@@ -150,4 +151,11 @@ export default function App(){
     <section className="section products" id="products"><div className="section-title"><div><small>CURATED FOR YOU</small><h2>محصولات منتخب</h2></div><span>تصاویر و قیمت‌ها توسط مدیر ثبت می‌شوند</span></div><div className="items">{s.products.map((p,i)=>{const slot='product-'+i,k=slotKey(id,slot);return <article key={p}><Media value={images[k]} label={'تصویر '+p} admin onUpload={e=>{upload(slot,e.target.files?.[0]);e.target.value='';}} onRemove={()=>remove(slot)} busy={busySlot===k}/><div className="info"><small>{s.name}</small><h3>{p}</h3><span>قیمت توسط مدیر ثبت می‌شود</span><button onClick={()=>setCart(v=>[...v,p])}>افزودن به سبد خرید +</button></div></article>})}</div></section></main>
     <footer id="footer"><b>{s.brand}</b><p>{s.desc}</p><small>قالب اختصاصی نمارا — نمونه داخلی و غیرعمومی</small></footer>
   </div>;
+}
+
+
+export default function App(){
+  const path = window.location.pathname;
+  if(path.startsWith('/store/')) return <TenantStorefront slug={decodeURIComponent(path.split('/')[2] || '')}/>;
+  return <AdminStudio/>;
 }
